@@ -1,0 +1,32 @@
+name: Bug Report
+description: Report a reproducible bug in Unbin (GUI, CLI, MCP, static analysis, or recovery)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Clear description of the problem and expected behavior.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: macOS version, Apple Silicon model, Unbin commit/version, and Ghidra/Z3 version if applicable.
+      placeholder: "macOS 15.x, Apple M1 Max 32GB, commit abc1234"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction Steps
+      description: Exact commands or UI steps using a legal/open-source or self-compiled fixture (no proprietary binaries or secrets).
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted Logs / Error Output
+      description: Paste relevant error output with any personal paths or API keys removed.

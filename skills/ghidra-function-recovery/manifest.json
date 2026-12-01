@@ -1,0 +1,32 @@
+{
+  "id": "ghidra-function-recovery",
+  "version": "0.1.0",
+  "description": "Run Ghidra headless analysis on one supported binary and export function records, references, pseudocode, and call relationships.",
+  "signalTriggers": [
+    "static.functions.required"
+  ],
+  "preconditions": [
+    "Ghidra 12.2 and a compatible Java runtime are installed.",
+    "Input is a supported Mach-O binary."
+  ],
+  "requiredTools": [
+    "GhidraAdapter",
+    "Ghidra 12.2",
+    "JDK 25"
+  ],
+  "inputSchema": {
+    "binary": "Readable supported binary path",
+    "outputDirectory": "Writable analysis result directory",
+    "functionLimit": "Positive maximum function count"
+  },
+  "outputSchema": {
+    "ghidraFunctions": "GhidraResult with exported functions and pseudocode"
+  },
+  "executionStrategy": "Invoke the Ghidra headless launcher with separate process arguments; do not execute the imported program.",
+  "costEstimate": "High; runtime scales with binary size and function count.",
+  "timeoutSeconds": 3600,
+  "errorHandling": "Preserve stdout/stderr, report tool absence or timeout, and keep partial outputs clearly marked.",
+  "validationRule": "The result must include Ghidra provenance, actual exported function count, and output files that parse successfully.",
+  "minimumTest": "Analyze the ARM64 test fixture using installed Ghidra and validate the exported JSON.",
+  "requiresRuntimeAuthorization": false
+}

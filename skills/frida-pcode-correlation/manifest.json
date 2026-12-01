@@ -1,0 +1,32 @@
+{
+  "id": "frida-pcode-correlation",
+  "version": "0.1.0",
+  "description": "Correlate one persisted Frida ARM64 observation with one concrete Ghidra P-code path for the same function input.",
+  "signalTriggers": [
+    "trace.correlation.requested"
+  ],
+  "preconditions": [
+    "Both source records are tied to the same project, binary SHA-256, ARM64 architecture, and experiment ID.",
+    "Frida contains exactly one function entry, raw x0 input, raw x0 return, and at least one basic-block entry.",
+    "The P-code record is a bounded Ghidra emulator trace with an explicit x0 input, return, and image-relative instruction path.",
+    "This Skill does not create native register or memory dependency edges."
+  ],
+  "requiredTools": [
+    "FridaTraceRecord",
+    "GhidraPcodeTraceRecord"
+  ],
+  "inputSchema": {
+    "frida": "Persisted ARM64 ExecutionTrace with raw x0 entry/return and image-relative basic-block entries",
+    "pcode": "Bounded PcodePathObservation derived from the persisted GhidraDynamicTrace"
+  },
+  "outputSchema": {
+    "correlation": "FridaPcodeCorrelationResult; concrete input/output and observed block-entry consistency only"
+  },
+  "executionStrategy": "Compare raw x0 bit patterns, image-relative function entry, and each observed Frida block entry against the same-input P-code instruction path. Never infer native data or control dependencies from path overlap.",
+  "costEstimate": "Low; linear in the bounded P-code instruction path and Frida block-entry list.",
+  "timeoutSeconds": 30,
+  "errorHandling": "Reject mismatched inputs, returns, function entries, binary identity, missing observations, malformed offsets, and block entries absent from the P-code path; do not emit partial Verified evidence.",
+  "validationRule": "All identities match, raw x0 input and return bit patterns match, function entry matches, and every observed native block entry occurs in the corresponding P-code path.",
+  "minimumTest": "Correlate two controlled ARM64 fixture inputs and reject altered x0, return, function entry, and block path.",
+  "requiresRuntimeAuthorization": false
+}

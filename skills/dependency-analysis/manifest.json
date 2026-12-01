@@ -1,0 +1,22 @@
+{
+  "id": "dependency-analysis",
+  "version": "0.1.0",
+  "description": "Categorize and assess Mach-O dynamic library dependencies (system, private, dynamic libraries, and embedded frameworks) without executing code.",
+  "signalTriggers": ["dependencies.discovered", "mach-o.dependencies.available"],
+  "preconditions": [
+    "Input FileFacts contains the target binary SHA-256 and parsed dependency list.",
+    "File format is Mach-O or iOS application archive."
+  ],
+  "requiredTools": ["DependencyAnalysisSkill", "Mach-O FileFacts"],
+  "inputSchema": {"facts": "FileFacts containing Mach-O dependencies extracted from load commands"},
+  "outputSchema": {
+    "assessment": "Categorized dependencies, private framework identification, count metrics, and canonical SHA-256 digest"
+  },
+  "executionStrategy": "Categorize dependencies by prefix path (System Frameworks, Private Frameworks, dylibs, embedded frameworks); extract framework names and compute hash-bound canonical digest. Never run target code.",
+  "costEstimate": "Low; deterministic string categorization in linear time.",
+  "timeoutSeconds": 10,
+  "errorHandling": "Reject unsupported formats; filter duplicate and malformed entries; fail closed on unresolvable structures.",
+  "validationRule": "Assessment digest is bound to the target binary SHA-256 and sorted dependencies; category sum equals total dependencies.",
+  "minimumTest": "Route authored Mach-O FileFacts with system and private frameworks; verify category counts, private framework detection, and digest determinism.",
+  "requiresRuntimeAuthorization": false
+}

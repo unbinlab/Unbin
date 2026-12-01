@@ -1,0 +1,30 @@
+{
+  "id": "objc-metadata-recovery",
+  "version": "0.1.0",
+  "description": "Recover Objective-C class names, selectors, method symbols, preferred addresses, and image-relative offsets when present in a Mach-O or IPA.",
+  "signalTriggers": [
+    "objc.metadata.available"
+  ],
+  "preconditions": [
+    "Input is a readable Mach-O/IPA or FileFacts from its successful intake Skill.",
+    "Only metadata visible to host parsers can be recovered."
+  ],
+  "requiredTools": [
+    "StaticAnalyzer",
+    "/usr/bin/otool",
+    "/usr/bin/nm"
+  ],
+  "inputSchema": {
+    "binaryOrArchiveOrIntakeFacts": "Readable Mach-O/IPA path or FileFacts carrying the source binary SHA-256"
+  },
+  "outputSchema": {
+    "objectiveCRecovery": "Binary-scoped classes, selectors, methods, image UUID, architecture, SHA-256, and parser warnings"
+  },
+  "executionStrategy": "Reuse intake parsing and expose only extracted runtime metadata; do not claim source-level type recovery.",
+  "costEstimate": "Low to medium; bounded by binary metadata size.",
+  "timeoutSeconds": 150,
+  "errorHandling": "If symbols are stripped or metadata is absent, return empty collections with warnings rather than invented classes.",
+  "validationRule": "Every class, selector, and method must originate from parser output; offsets are explicitly image-relative when available.",
+  "minimumTest": "Run metadata recovery on a test Mach-O and assert metadata fields are internally consistent.",
+  "requiresRuntimeAuthorization": false
+}

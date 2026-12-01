@@ -1,0 +1,14 @@
+{
+  "project_dir": "/path/to/Revo-Reverse",
+  "state_dir": "~/.local/state/unbin-supervisor",
+  "agy_bin": "~/.local/bin/agy",
+  "ralph_plugin_dir": "~/.gemini/config/plugins/ralph-wiggum",
+  "use_caffeinate": true,
+  "max_consecutive_failures": 8,
+  "max_stalled_rounds": 4,
+  "network_base_seconds": 15,
+  "network_max_seconds": 900,
+  "quota_cooldown_schedule_seconds": [300, 900, 1800, 3600],
+  "log_max_bytes": 5242880,
+  "log_backup_count": 5
+}

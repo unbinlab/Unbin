@@ -1,0 +1,12 @@
+Unbin (Revo Reverse)
+Copyright 2026 unbin contributors
+
+This product includes software developed for the Unbin (Revo Reverse) project
+and is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+External host tools — including NSA Ghidra, OpenJDK, ICU4C, Z3 Theorem Prover,
+CMake, Frida, Apple Xcode Command Line Tools, and Codex CLI — are NOT bundled
+in this repository or in distributed application bundles. When installed and
+invoked locally on a user's machine, each external tool remains governed by its
+own upstream license as documented in docs/DependencyLicenses.md and
+docs/ThirdPartyNotices.md.

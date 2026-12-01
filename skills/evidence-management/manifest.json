@@ -1,0 +1,28 @@
+{
+  "id": "evidence-management",
+  "version": "0.1.0",
+  "description": "Append, validate, provenance-link, and search Observed, Derived, Inferred, Verified, and Unresolved records without silently changing their evidence class.",
+  "signalTriggers": ["evidence.record.created", "evidence.search.requested", "claim.needs.provenance"],
+  "preconditions": [
+    "Every evidence record has a stable ID, kind, title, detail, source, and timestamp.",
+    "Verified additions specify a validation scope and reference at least one Observed or Derived record.",
+    "References to records with binary hashes must use the same binary hash."
+  ],
+  "requiredTools": ["EvidenceManagement", "StudyProject evidence store"],
+  "inputSchema": {
+    "existing": "Evidence[] already stored for this project",
+    "additions": "Evidence[] to append; existing IDs cannot be reused",
+    "query": "Optional case-insensitive search across title, detail, and source",
+    "kinds": "Optional EvidenceKind[] filter"
+  },
+  "outputSchema": {
+    "evidenceRecords": "Matching Evidence[] preserving evidence class and provenance"
+  },
+  "executionStrategy": "Validate references and verification scope, append immutably, then filter the combined records. Inferred records are never promoted automatically.",
+  "costEstimate": "Low; O(records + references).",
+  "timeoutSeconds": 10,
+  "errorHandling": "Reject duplicate IDs, dangling references, cross-binary references, and Verified claims without scope or observed/derived support. Existing projects may omit the newer optional provenance object.",
+  "validationRule": "Existing records remain byte-for-byte equivalent after Codable round-trip; added records retain their declared kind; every Verified record links to same-binary Observed/Derived evidence and a nonempty scope.",
+  "minimumTest": "Append and search mixed evidence kinds, verify an Inferred record remains Inferred, reject unscoped/cross-binary Verified records, and decode a pre-provenance record.",
+  "requiresRuntimeAuthorization": false
+}

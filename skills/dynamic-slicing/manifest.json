@@ -1,0 +1,31 @@
+{
+  "id": "dynamic-slicing",
+  "version": "0.1.0",
+  "description": "Compute a backward slice from a concrete observed event using explicit data-dependency and control-dependency edges.",
+  "signalTriggers": [
+    "causal.slice.requested"
+  ],
+  "preconditions": [
+    "Events and dependency edges come from an actual recorded execution.",
+    "Each edge references existing trace events and a dependency kind."
+  ],
+  "requiredTools": [
+    "DynamicSlicing"
+  ],
+  "inputSchema": {
+    "events": "Ordered concrete DynamicTraceEvent list",
+    "edges": "Observed DynamicDependencyEdge list",
+    "criterionEventID": "Existing event ID",
+    "variable": "Optional target variable"
+  },
+  "outputSchema": {
+    "slice": "DynamicSliceResult with backward causal events"
+  },
+  "executionStrategy": "Traverse the supplied dependence graph backward; do not synthesize dependencies from a call graph.",
+  "costEstimate": "Low to medium; proportional to supplied events and edges.",
+  "timeoutSeconds": 120,
+  "errorHandling": "Reject dangling edges and missing criteria; return provenance gaps when trace collection is incomplete.",
+  "validationRule": "Every result event must be reachable from the criterion through supplied data or control edges.",
+  "minimumTest": "Verify the slice on a small authored trace containing both data and control dependencies.",
+  "requiresRuntimeAuthorization": false
+}

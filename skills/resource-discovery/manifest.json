@@ -1,0 +1,22 @@
+{
+  "id": "resource-discovery",
+  "version": "0.1.0",
+  "description": "Classify the bounded resource path listing already extracted by IPA Intake without reading resource contents or traversing the archive again.",
+  "signalTriggers": ["resources.discovered"],
+  "preconditions": [
+    "Input FileFacts came from IPA Intake and carries the same archive SHA-256.",
+    "Resource paths are relative archive members; unsafe paths are counted and excluded from categorization."
+  ],
+  "requiredTools": ["ResourceDiscoverySkill", "IPA Intake FileFacts"],
+  "inputSchema": {"facts": "FileFacts produced by ipa-intake for an iOS application archive"},
+  "outputSchema": {
+    "inventory": "Binary-bound deterministic resource categories, bounded examples, input count, unsafe-path count, and canonical inventory SHA-256"
+  },
+  "executionStrategy": "Reuse FileFacts.resources; validate relative paths, classify by path/extension, cap examples per category, and hash the sorted original path list. Never read resource contents or run target code.",
+  "costEstimate": "Low; linear in the intake-capped 500 resource paths.",
+  "timeoutSeconds": 10,
+  "errorHandling": "Reject non-IPA facts. Count and exclude empty, absolute, traversal, backslash, and control-character paths without echoing unsafe values.",
+  "validationRule": "The inventory SHA-256 is bound to the imported binary SHA-256 and recomputes from the sorted FileFacts.resources list; category totals equal the safe indexed count.",
+  "minimumTest": "Route an authored IPA FileFacts fixture through SkillRegistry and SkillExecutor; assert stable category counts, safe examples, unsafe-path exclusion, and digest stability.",
+  "requiresRuntimeAuthorization": false
+}

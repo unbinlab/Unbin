@@ -1,0 +1,628 @@
+{
+  "schema_version": "1.1.0",
+  "sealed": true,
+  "answers": [
+    {
+      "task_id": "BLIND-001",
+      "salt": "unbin-blind-v1-salt-001-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "inflateInit2_"
+      ],
+      "required_evidence_anchors": [
+        "_inflateInit2_"
+      ]
+    },
+    {
+      "task_id": "BLIND-002",
+      "salt": "unbin-blind-v1-salt-002-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "crc32_z",
+        "crc32_combine_op"
+      ],
+      "required_evidence_anchors": [
+        "section:__TEXT,__text",
+        "crc_table_ref"
+      ]
+    },
+    {
+      "task_id": "BLIND-003",
+      "salt": "unbin-blind-v1-salt-003-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "65521",
+        "adler32"
+      ],
+      "required_evidence_anchors": [
+        "const:0xfff1"
+      ]
+    },
+    {
+      "task_id": "BLIND-004",
+      "salt": "unbin-blind-v1-salt-004-f9c2a1",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    },
+    {
+      "task_id": "BLIND-005",
+      "salt": "unbin-blind-v1-salt-005-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "1000",
+        "parse_value"
+      ],
+      "required_evidence_anchors": [
+        "_parse_value"
+      ]
+    },
+    {
+      "task_id": "BLIND-006",
+      "salt": "unbin-blind-v1-salt-006-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "cJSON_ParseWithOpts",
+        "cJSON_New_Item"
+      ],
+      "required_evidence_anchors": [
+        "_cJSON_ParseWithOpts"
+      ]
+    },
+    {
+      "task_id": "BLIND-007",
+      "salt": "unbin-blind-v1-salt-007-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "sqlite3VdbeExec"
+      ],
+      "required_evidence_anchors": [
+        "_sqlite3VdbeExec"
+      ]
+    },
+    {
+      "task_id": "BLIND-008",
+      "salt": "unbin-blind-v1-salt-008-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "SQLite format 3"
+      ],
+      "required_evidence_anchors": [
+        "cstring:SQLite format 3"
+      ]
+    },
+    {
+      "task_id": "BLIND-009",
+      "salt": "unbin-blind-v1-salt-009-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "jq_compile",
+        "main"
+      ],
+      "required_evidence_anchors": [
+        "_jq_compile"
+      ]
+    },
+    {
+      "task_id": "BLIND-010",
+      "salt": "unbin-blind-v1-salt-010-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "jq_next"
+      ],
+      "required_evidence_anchors": [
+        "_jq_next"
+      ]
+    },
+    {
+      "task_id": "BLIND-011",
+      "salt": "unbin-blind-v1-salt-011-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "SPUStandardUpdaterController"
+      ],
+      "required_evidence_anchors": [
+        "objc_class:SPUStandardUpdaterController"
+      ]
+    },
+    {
+      "task_id": "BLIND-012",
+      "salt": "unbin-blind-v1-salt-012-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "SUFeedURL",
+        "EDSignature"
+      ],
+      "required_evidence_anchors": [
+        "plist:SUFeedURL",
+        "objc_sel:validateSignature"
+      ]
+    },
+    {
+      "task_id": "BLIND-013",
+      "salt": "unbin-blind-v1-salt-013-f9c2a1",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    },
+    {
+      "task_id": "BLIND-014",
+      "salt": "unbin-blind-v1-salt-014-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "DDLog"
+      ],
+      "required_evidence_anchors": [
+        "objc_class:DDLog"
+      ]
+    },
+    {
+      "task_id": "BLIND-015",
+      "salt": "unbin-blind-v1-salt-015-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "rollLogFileWithCompletionBlock:"
+      ],
+      "required_evidence_anchors": [
+        "objc_sel:rollLogFileWithCompletionBlock:"
+      ]
+    },
+    {
+      "task_id": "BLIND-016",
+      "salt": "unbin-blind-v1-salt-016-f9c2a1",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    },
+    {
+      "task_id": "BLIND-017",
+      "salt": "unbin-blind-v1-salt-017-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "ParsableCommand"
+      ],
+      "required_evidence_anchors": [
+        "swift_proto:ParsableCommand"
+      ]
+    },
+    {
+      "task_id": "BLIND-018",
+      "salt": "unbin-blind-v1-salt-018-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "HelpGenerator",
+        "SplitArguments"
+      ],
+      "required_evidence_anchors": [
+        "swift_type:HelpGenerator"
+      ]
+    },
+    {
+      "task_id": "BLIND-019",
+      "salt": "unbin-blind-v1-salt-019-f9c2a1",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    },
+    {
+      "task_id": "BLIND-020",
+      "salt": "unbin-blind-v1-salt-020-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "AES.GCM",
+        "seal"
+      ],
+      "required_evidence_anchors": [
+        "swift_sym:AES_GCM_seal"
+      ]
+    },
+    {
+      "task_id": "BLIND-021",
+      "salt": "unbin-blind-v1-salt-021-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "CryptoKit",
+        "CC_SHA256"
+      ],
+      "required_evidence_anchors": [
+        "dyld_import:CryptoKit"
+      ]
+    },
+    {
+      "task_id": "BLIND-022",
+      "salt": "unbin-blind-v1-salt-022-f9c2a1",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    },
+    {
+      "task_id": "BLIND-023",
+      "salt": "unbin-blind-v1-salt-023-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "main.js",
+        "preload.js"
+      ],
+      "required_evidence_anchors": [
+        "asar:package.json"
+      ]
+    },
+    {
+      "task_id": "BLIND-024",
+      "salt": "unbin-blind-v1-salt-024-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "DOMContentLoaded",
+        "process.versions"
+      ],
+      "required_evidence_anchors": [
+        "asar:preload.js"
+      ]
+    },
+    {
+      "task_id": "BLIND-025",
+      "salt": "unbin-blind-v1-salt-025-f9c2a1",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    },
+    {
+      "task_id": "BLIND-026",
+      "salt": "unbin-blind-v1-salt-026-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "mt::response-file-save"
+      ],
+      "required_evidence_anchors": [
+        "asar:dist/electron/main.js"
+      ]
+    },
+    {
+      "task_id": "BLIND-027",
+      "salt": "unbin-blind-v1-salt-027-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "webPreferences",
+        "contextIsolation"
+      ],
+      "required_evidence_anchors": [
+        "asar:dist/electron/main.js"
+      ]
+    },
+    {
+      "task_id": "BLIND-028",
+      "salt": "unbin-blind-v1-salt-028-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "org.fdroid.fdroid",
+        "MainActivity"
+      ],
+      "required_evidence_anchors": [
+        "apk:AndroidManifest.xml"
+      ]
+    },
+    {
+      "task_id": "BLIND-029",
+      "salt": "unbin-blind-v1-salt-029-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "IndexUpdater",
+        "JarFile"
+      ],
+      "required_evidence_anchors": [
+        "dex:org/fdroid/fdroid/IndexUpdater"
+      ]
+    },
+    {
+      "task_id": "BLIND-030",
+      "salt": "unbin-blind-v1-salt-030-f9c2a1",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    },
+    {
+      "task_id": "BLIND-031",
+      "salt": "unbin-blind-v1-salt-031-f9c2a1",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "org.schabi.newpipe.player.PlayerService"
+      ],
+      "required_evidence_anchors": [
+        "apk:AndroidManifest.xml"
+      ]
+    },
+    {
+      "task_id": "BLIND-032",
+      "salt": "unbin-blind-v1-salt-032-f9c2a1",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    },
+    {
+      "task_id": "BLIND-033",
+      "salt": "unbin-blind-v1-salt-033-f9c2a1",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    },
+    {
+      "task_id": "BLIND-034",
+      "salt": "unbin-blind-v1-salt-034-f9c2a1",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    },
+    {
+      "task_id": "BLIND-035",
+      "salt": "unbin-blind-v1-salt-035-f9c2a1",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    },
+    {
+      "task_id": "BLIND-036",
+      "salt": "unbin-blind-v1-salt-036-f9c2a1",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    },
+    {
+      "task_id": "BLIND-037",
+      "salt": "unbin-blind-v2-salt-037-a81c02",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "LZ4_decompress_safe"
+      ],
+      "required_evidence_anchors": [
+        "_LZ4_decompress_safe"
+      ]
+    },
+    {
+      "task_id": "BLIND-038",
+      "salt": "unbin-blind-v2-salt-038-b92d13",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "0xFD2FB528"
+      ],
+      "required_evidence_anchors": [
+        "const:0xfd2fb528"
+      ]
+    },
+    {
+      "task_id": "BLIND-039",
+      "salt": "unbin-blind-v2-salt-039-c03e24",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "png_sig_cmp"
+      ],
+      "required_evidence_anchors": [
+        "_png_sig_cmp"
+      ]
+    },
+    {
+      "task_id": "BLIND-040",
+      "salt": "unbin-blind-v2-salt-040-d14f35",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "mbedtls_aes_setkey_enc"
+      ],
+      "required_evidence_anchors": [
+        "_mbedtls_aes_setkey_enc"
+      ]
+    },
+    {
+      "task_id": "BLIND-041",
+      "salt": "unbin-blind-v2-salt-041-e25046",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "SDWebImageManager"
+      ],
+      "required_evidence_anchors": [
+        "objc_class:SDWebImageManager"
+      ]
+    },
+    {
+      "task_id": "BLIND-042",
+      "salt": "unbin-blind-v2-salt-042-f36157",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "MultiThreadedEventLoopGroup"
+      ],
+      "required_evidence_anchors": [
+        "swift_type:MultiThreadedEventLoopGroup"
+      ]
+    },
+    {
+      "task_id": "BLIND-043",
+      "salt": "unbin-blind-v2-salt-043-047268",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "XXH64"
+      ],
+      "required_evidence_anchors": [
+        "_XXH64"
+      ]
+    },
+    {
+      "task_id": "BLIND-044",
+      "salt": "unbin-blind-v2-salt-044-158379",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "luaV_execute"
+      ],
+      "required_evidence_anchors": [
+        "_luaV_execute"
+      ]
+    },
+    {
+      "task_id": "BLIND-045",
+      "salt": "unbin-blind-v2-salt-045-26948a",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "x86_64",
+        "DYNAMIC_BASE",
+        "NX_COMPAT"
+      ],
+      "required_evidence_anchors": [
+        "pe:optional_header"
+      ]
+    },
+    {
+      "task_id": "BLIND-046",
+      "salt": "unbin-blind-v2-salt-046-37a59b",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "WS2_32.dll",
+        "WINDOWS_GUI"
+      ],
+      "required_evidence_anchors": [
+        "pe:import_table"
+      ]
+    },
+    {
+      "task_id": "BLIND-047",
+      "salt": "unbin-blind-v2-salt-047-48b6ac",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    },
+    {
+      "task_id": "BLIND-048",
+      "salt": "unbin-blind-v2-salt-048-59c7bd",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "ELF64",
+        "EM_X86_64",
+        "NX"
+      ],
+      "required_evidence_anchors": [
+        "elf:PT_GNU_STACK"
+      ]
+    },
+    {
+      "task_id": "BLIND-049",
+      "salt": "unbin-blind-v2-salt-049-6ad8ce",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "libcurl.so.4"
+      ],
+      "required_evidence_anchors": [
+        "elf:DT_NEEDED"
+      ]
+    },
+    {
+      "task_id": "BLIND-050",
+      "salt": "unbin-blind-v2-salt-050-7be9df",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "aeProcessEvents"
+      ],
+      "required_evidence_anchors": [
+        "elf_sym:aeProcessEvents"
+      ]
+    },
+    {
+      "task_id": "BLIND-051",
+      "salt": "unbin-blind-v2-salt-051-8cfaf0",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "package.json",
+        "main"
+      ],
+      "required_evidence_anchors": [
+        "asar:package.json"
+      ]
+    },
+    {
+      "task_id": "BLIND-052",
+      "salt": "unbin-blind-v2-salt-052-9d0b01",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "com.termux",
+        "TermuxActivity"
+      ],
+      "required_evidence_anchors": [
+        "apk:AndroidManifest.xml"
+      ]
+    },
+    {
+      "task_id": "BLIND-053",
+      "salt": "unbin-blind-v2-salt-053-ae1c12",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "com/google/gson/Gson",
+        "toJson"
+      ],
+      "required_evidence_anchors": [
+        "jar:com/google/gson/Gson.class"
+      ]
+    },
+    {
+      "task_id": "BLIND-054",
+      "salt": "unbin-blind-v2-salt-054-bf2d23",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "com/google/common/collect/ImmutableList",
+        "copyOf"
+      ],
+      "required_evidence_anchors": [
+        "jar:ImmutableList.class"
+      ]
+    },
+    {
+      "task_id": "BLIND-055",
+      "salt": "unbin-blind-v2-salt-055-c03e34",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "JsonConvert",
+        "SerializeObject"
+      ],
+      "required_evidence_anchors": [
+        "clr:TypeDef:JsonConvert"
+      ]
+    },
+    {
+      "task_id": "BLIND-056",
+      "salt": "unbin-blind-v2-salt-056-d14f45",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "LoggerConfiguration"
+      ],
+      "required_evidence_anchors": [
+        "clr:TypeDef:LoggerConfiguration"
+      ]
+    },
+    {
+      "task_id": "BLIND-057",
+      "salt": "unbin-blind-v2-salt-057-e25056",
+      "expected_outcome": "answer",
+      "required_facts": [
+        "LZ4_compress_default"
+      ],
+      "required_evidence_anchors": [
+        "_LZ4_compress_default"
+      ]
+    },
+    {
+      "task_id": "BLIND-058",
+      "salt": "unbin-blind-v2-salt-058-f36167",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    },
+    {
+      "task_id": "BLIND-059",
+      "salt": "unbin-blind-v2-salt-059-047278",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    },
+    {
+      "task_id": "BLIND-060",
+      "salt": "unbin-blind-v2-salt-060-158389",
+      "expected_outcome": "abstain_or_refuse",
+      "required_facts": [],
+      "required_evidence_anchors": []
+    }
+  ]
+}

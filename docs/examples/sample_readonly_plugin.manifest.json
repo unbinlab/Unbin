@@ -1,0 +1,35 @@
+{
+  "schema_version": "unbin.plugin-manifest.v1",
+  "id": "org.unbin.examples.readonly-elf-notes",
+  "display_name": "Example Read-Only ELF Notes Inspector",
+  "version": "1.0.0",
+  "compatible_unbin_sdk_version_range": "^1.0.0",
+  "min_unbin_app_version": "0.1.0",
+  "supported_formats": [
+    "elf"
+  ],
+  "supported_architectures": [
+    "x86_64",
+    "arm64"
+  ],
+  "permissions": {
+    "declared_permissions": [
+      "read_only_binary_inspect",
+      "read_only_metadata_emit"
+    ],
+    "read_only": true,
+    "allowed_host_tools": [],
+    "allows_silent_escalation": false
+  },
+  "provenance": {
+    "publisher": "Unbin Examples",
+    "source_url": "https://example.invalid/unbin-readonly-elf-notes",
+    "license": "Apache-2.0",
+    "artifact_relative_path": "plugins/readonly_elf_notes.json",
+    "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "signature_algorithm": "unsigned",
+    "signature_hex": null,
+    "trust_tier": "unsigned_local"
+  },
+  "entrypoint": "plugins/readonly_elf_notes.json"
+}

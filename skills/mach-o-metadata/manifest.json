@@ -1,0 +1,31 @@
+{
+  "id": "mach-o-metadata",
+  "version": "0.1.0",
+  "description": "Read architecture slices, load commands, platform, dependencies, symbols, UUID, encryption indicators, Objective-C metadata, and file hash from a Mach-O input.",
+  "signalTriggers": [
+    "macho.metadata.requested"
+  ],
+  "preconditions": [
+    "Input is a readable Mach-O file.",
+    "No target execution is required."
+  ],
+  "requiredTools": [
+    "StaticAnalyzer",
+    "/usr/bin/otool",
+    "/usr/bin/nm",
+    "/usr/bin/dwarfdump"
+  ],
+  "inputSchema": {
+    "binary": "Readable Mach-O path"
+  },
+  "outputSchema": {
+    "fileFacts": "FileFacts for the selected Mach-O"
+  },
+  "executionStrategy": "Use bounded native metadata tools and parse their output; no shell interpolation.",
+  "costEstimate": "Low to medium; depends on binary size and host tool response.",
+  "timeoutSeconds": 150,
+  "errorHandling": "Return explicit parser warnings and preserve partial metadata when a subcommand fails.",
+  "validationRule": "Architecture and SHA-256 must match the selected file; unavailable fields remain absent or warned.",
+  "minimumTest": "Inspect the compiled ARM64 test fixture and assert format, architecture and stable digest.",
+  "requiresRuntimeAuthorization": false
+}

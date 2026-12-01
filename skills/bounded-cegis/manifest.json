@@ -1,0 +1,38 @@
+{
+  "id": "bounded-cegis",
+  "version": "0.3.0",
+  "description": "Synthesize a small pure integer expression against a reference executable and search the declared finite input domain for counterexamples under a global time budget.",
+  "signalTriggers": [
+    "candidate.needs.validation"
+  ],
+  "preconditions": [
+    "The target is a deterministic pure integer reference function.",
+    "The reference executable is the project-local macOS ARM64 Mach-O whose SHA-256 was inspected during intake.",
+    "Execution of the reference binary is explicitly authorized for this invocation.",
+    "A recovered Ghidra function is selected, and the caller is responsible for confirming the command-line adapter invokes that function.",
+    "The candidate grammar has at most 7 nodes and the signed input domain contains at most 256 values."
+  ],
+  "requiredTools": [
+    "BoundedCEGIS with a monotonic 600-second deadline and persisted oracle outputs",
+    "ProcessRunner",
+    "Clang-built authorized test reference"
+  ],
+  "inputSchema": {
+    "referenceExecutable": "Project-local inspected macOS ARM64 Mach-O path",
+    "functionOffset": "Selected Ghidra image-relative function offset",
+    "argumentPrefix": "Fixed non-shell argument prefix",
+    "domain": "Finite signed integer range",
+    "maximumNodes": "Positive grammar search limit",
+    "executionAuthorized": "Explicit per-run authorization"
+  },
+  "outputSchema": {
+    "cegis": "Candidate, counterexamples, and finite-domain verification status"
+  },
+  "executionStrategy": "Enumerate bounded expressions and call the reference executable with argument arrays; enforce a global monotonic 600-second deadline and cap each process call at 10 seconds or the remaining budget; no shell command string.",
+  "costEstimate": "Bounded by grammar nodes, candidates per size, domain/iteration caps and the global 600-second deadline.",
+  "timeoutSeconds": 600,
+  "errorHandling": "Require authorization before execution; support user cancellation between synthesis steps and interrupt the current reference process; stop on the global time budget or per-call timeout; surface nonzero exit; state finite-domain scope and unresolved cases.",
+  "validationRule": "Candidate comparisons use actual reference outputs; finite-domain success is Verified only for the declared domain; the CLI-to-function mapping and global equivalence remain unverified.",
+  "minimumTest": "Require consent before running a project-local compiled macOS fixture, recover a small pure function, verify every point in its declared domain, persist oracle outputs and provenance, and export a ZIP without rerunning the executable.",
+  "requiresRuntimeAuthorization": true
+}

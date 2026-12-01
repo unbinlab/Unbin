@@ -1,0 +1,22 @@
+{
+  "id": "binary-architecture-detection",
+  "version": "0.1.0",
+  "description": "Derive a hash-bound static analysis route and cautious platform execution assessment from real Mach-O/IPA intake facts.",
+  "signalTriggers": ["binary.architecture.detected"],
+  "preconditions": [
+    "Input FileFacts came from a supported read-only Mach-O or IPA intake Skill.",
+    "The intake facts include a nonempty binary hash and at least one architecture."
+  ],
+  "requiredTools": ["BinaryArchitectureDetectionSkill", "IPA/Mach-O FileFacts"],
+  "inputSchema": {"facts": "Hash-bound FileFacts from ipa-intake or mach-o-metadata"},
+  "outputSchema": {
+    "assessment": "Canonical architecture list, primary architecture, universal-binary flag, static-analysis route, and non-authorizing execution assessment"
+  },
+  "executionStrategy": "Reuse the validated intake architecture/platform facts; do not parse or execute the binary again. Explicitly distinguish iOS arm64 from a macOS execution target.",
+  "costEstimate": "Low; bounded classification over the intake architecture list.",
+  "timeoutSeconds": 10,
+  "errorHandling": "Reject unsupported formats, missing architecture, or missing binary hash; never infer runtime authorization from architecture compatibility.",
+  "validationRule": "The output hash matches intake. iOS app archives are never classified as native macOS execution targets solely because they contain arm64.",
+  "minimumTest": "Exercise real macOS arm64 Mach-O and IPA intake facts, verify distinct static routes and ensure IPA arm64 is explicitly not classified as macOS-runnable.",
+  "requiresRuntimeAuthorization": false
+}

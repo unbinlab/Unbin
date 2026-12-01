@@ -1,0 +1,26 @@
+{
+  "id": "function-prioritization",
+  "version": "0.1.0",
+  "description": "Sort actual Ghidra function records into a review queue using call references, entry/callback names, available pseudocode, and optional research keywords. The score is a triage aid, not a semantic or behavioral claim.",
+  "signalTriggers": ["functions.available", "research.keyword.provided"],
+  "preconditions": [
+    "A GhidraResult contains function records from the analyzed binary.",
+    "Call references and offsets correspond to the same binary image."
+  ],
+  "requiredTools": ["FunctionPrioritizer", "GhidraResult"],
+  "inputSchema": {
+    "functions": "GhidraFunction[] from one analysis result",
+    "targetTerms": "Optional user-specified research keywords",
+    "limit": "Optional maximum result count"
+  },
+  "outputSchema": {
+    "prioritizedFunctions": "Ordered FunctionPriority[] with score, inbound count, and reasons"
+  },
+  "executionStrategy": "Deterministic local scoring over supplied function records; no target execution and no model call.",
+  "costEstimate": "Low; O(functions + call references + keyword comparisons).",
+  "timeoutSeconds": 15,
+  "errorHandling": "Empty input yields an empty list. Missing pseudocode or references only removes corresponding score signals; no synthetic evidence is added.",
+  "validationRule": "Every output item must be drawn from input; inbound counts must equal distinct analyzed callers; ranking is descending by score with deterministic offset tie-break.",
+  "minimumTest": "Use actual-shaped Ghidra records with a call edge, event callback, keyword match, thunk, and neutral function; verify score reasons and stable ordering.",
+  "requiresRuntimeAuthorization": false
+}

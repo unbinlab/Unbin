@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Unbin Application Icon">
+  <title>Unbin — Opening the Black Box</title>
+  <defs>
+    <clipPath id="cavity-clip">
+      <polygon points="426.49,195.14 557.09,270.54 557.09,342.35 659.7,401.59 659.7,329.78 426.49,464.43 193.28,329.78"/>
+    </clipPath>
+  </defs>
+  <g id="main-shell-base">
+    <polygon id="socket-wall-left" points="603.73,243.61 557.09,270.54 557.09,342.35 603.73,315.42" fill="#2C313A"/>
+    <polygon id="socket-floor" points="603.73,315.42 752.98,401.59 706.34,428.52 557.09,342.35" fill="#343A44"/>
+    <polygon id="outer-face-left" points="100.0,329.78 426.49,518.28 426.49,895.28 100.0,706.78" fill="#282D35"/>
+    <polygon id="outer-face-right" points="706.34,356.71 426.49,518.28 426.49,895.28 752.98,706.78 752.98,401.59 706.34,428.52" fill="#1E2228"/>
+    <path id="top-rim" d="M 426.49 141.28 L 603.73 243.61 L 557.09 270.54 L 426.49 195.14 L 193.28 329.78 L 426.49 464.43 L 659.7 329.78 L 706.34 356.71 L 426.49 518.28 L 100.0 329.78 Z" fill="#3A404A"/>
+  </g>
+  <g id="amber-core" clip-path="url(#cavity-clip)">
+    <polygon id="step1-wall-left" points="426.49,195.14 193.28,329.78 193.28,401.59 426.49,266.95" fill="#C8872C"/>
+    <polygon id="step1-wall-right" points="426.49,195.14 557.09,270.54 557.09,342.35 426.49,266.95" fill="#905B15"/>
+    <polygon id="step1-terrace" points="426.49,266.95 659.7,401.59 426.49,536.24 193.28,401.59" fill="#E5AA4E"/>
+    <polygon id="step2-wall-left" points="426.49,331.58 249.25,433.91 249.25,505.72 426.49,403.39" fill="#B6761E"/>
+    <polygon id="step2-wall-right" points="426.49,331.58 603.73,433.91 603.73,505.72 426.49,403.39" fill="#825010"/>
+    <polygon id="step2-floor" points="426.49,403.39 603.73,505.72 426.49,608.04 249.25,505.72" fill="#EEB85E"/>
+  </g>
+  <g id="pulled-corner">
+    <polygon id="corner-face-left" points="669.03,189.76 818.28,275.93 818.28,369.28 669.03,283.11" fill="#2B3038"/>
+    <polygon id="corner-face-right" points="924.0,214.89 818.28,275.93 818.28,369.28 924.0,308.24" fill="#20242B"/>
+    <polygon id="corner-face-top" points="774.75,128.72 924.0,214.89 818.28,275.93 669.03,189.76" fill="#3E4550"/>
+  </g>
+</svg>

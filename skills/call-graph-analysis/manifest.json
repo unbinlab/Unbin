@@ -1,0 +1,24 @@
+{
+  "id": "call-graph-analysis",
+  "version": "0.1.0",
+  "description": "Build a binary-bound static call-reference graph from Ghidra function output, with unresolved edges for targets outside the discovered function set.",
+  "signalTriggers": ["functions.available", "static.callgraph.required"],
+  "preconditions": [
+    "GhidraResult functions and call references belong to one binary image.",
+    "The Ghidra exporter records instruction references whose reference type is CALL."
+  ],
+  "requiredTools": ["CallGraphAnalysisSkill", "GhidraResult"],
+  "inputSchema": {
+    "analysis": "GhidraResult with binary SHA-256, discovered functions, and calledAddresses"
+  },
+  "outputSchema": {
+    "callGraph": "CallGraphResult containing function nodes, directed edges, resolution status, truncation state, and explicit reference scope"
+  },
+  "executionStrategy": "Deterministically map each distinct Ghidra CALL target address to a discovered function entry; preserve omitted targets as unresolved and sort nodes and edges.",
+  "costEstimate": "Low; O(functions + call references).",
+  "timeoutSeconds": 15,
+  "errorHandling": "No functions or references yields a valid empty graph. Targets absent from the analyzed function set are preserved as unresolved; no missing target is inferred.",
+  "validationRule": "Every node originates from an input function; every edge originates from calledAddresses of an input caller; resolved targets map to an input function; binary hash and analysis truncation are preserved.",
+  "minimumTest": "Use a Ghidra-shaped result with two known functions, one resolved call, and one target omitted by a truncated function list; verify nodes, resolution, and hash binding.",
+  "requiresRuntimeAuthorization": false
+}

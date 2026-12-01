@@ -1,0 +1,32 @@
+{
+  "id": "zip-packaging",
+  "version": "0.1.0",
+  "description": "Package a persisted unbin StudyProject into a self-contained offline research ZIP with readable reports, evidence provenance, persisted orchestration state, static-analysis output, pseudocode, file hashes, explicit unrun-stage statuses, and no imported binary.",
+  "signalTriggers": ["research.completed", "export.requested"],
+  "preconditions": [
+    "The StudyProject has completed real file intake and contains FileFacts.",
+    "projectDirectory is the parent directory of the imported file in the isolated project workspace.",
+    "Destination URL is in that same project workspace."
+  ],
+  "requiredTools": ["ZipPackagingSkill", "/usr/bin/ditto", "/usr/bin/unzip", "CryptoKit"],
+  "inputSchema": {
+    "project": "Persisted StudyProject including actual evidence and FileFacts",
+    "projectDirectory": "Isolated project workspace directory",
+    "outputURL": "Destination ZIP URL inside the workspace"
+  },
+  "outputSchema": {
+    "archiveURL": "Validated ZIP path",
+    "archiveSHA256": "Hash of the completed ZIP",
+    "archiveBytes": "Archive length",
+    "entryCount": "Actual ZIP entry count",
+    "files": "Path, size, and SHA-256 for packaged files",
+    "orchestration": "Persisted Skill actions or explicit NOT_RUN state"
+  },
+  "executionStrategy": "Assemble a temporary export tree from persisted evidence, orchestration state, and existing Ghidra output; include offline HTML/Markdown reports, JSON indexes and manifest, hash each staged file, create the archive with ditto, inspect required/forbidden entries and run unzip -t, then replace the destination only after validation.",
+  "costEstimate": "Low to medium; proportional to report and pseudocode output size.",
+  "timeoutSeconds": 300,
+  "errorHandling": "Keep any prior valid archive until a new archive passes required-entry, forbidden-content, and ZIP-integrity validation. Report missing intake, invalid workspace paths, tool failures, and malformed Ghidra output explicitly.",
+  "validationRule": "Archive must pass unzip -t; include START_HERE, project metadata, binary info, evidence/provenance, orchestration.json, manifest, and reports; exclude IPA, Payload, and Ghidra extracted input. manifest.files hashes must match staged file bytes.",
+  "minimumTest": "Run the existing Ropes IPA→Ghidra workflow through ResearchCoordinator.exportSelected, inspect START_HERE and function pseudocode, validate hashes/entries, and confirm the source IPA and extracted executable are absent.",
+  "requiresRuntimeAuthorization": false
+}

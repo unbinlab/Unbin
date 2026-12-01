@@ -1,0 +1,22 @@
+{
+  "id": "encryption-inspection",
+  "version": "0.1.0",
+  "description": "Inspect Mach-O encryption status, FairPlay DRM protection flags, and assess impacts on static decompilation and dynamic tracing.",
+  "signalTriggers": ["encryption.inspected", "mach-o.encryption.checked"],
+  "preconditions": [
+    "Input FileFacts contains the target binary SHA-256 and platform details.",
+    "File format is Mach-O or iOS application archive."
+  ],
+  "requiredTools": ["EncryptionInspectionSkill", "Mach-O FileFacts"],
+  "inputSchema": {"facts": "FileFacts containing Mach-O encryption facts and warnings"},
+  "outputSchema": {
+    "assessment": "Encryption assessment including isEncrypted, cryptID, DRM impact assessment, and canonical SHA-256 digest"
+  },
+  "executionStrategy": "Analyze facts.encrypted and warning diagnostics; derive cryptID and impact assessment on static and dynamic reverse engineering workflows. Never attempt decryption.",
+  "costEstimate": "Low; instantaneous static fact evaluation.",
+  "timeoutSeconds": 10,
+  "errorHandling": "Reject unsupported formats; fail closed if facts are inconsistent.",
+  "validationRule": "Assessment is cryptographically bound to the target binary SHA-256; encrypted state strictly matches facts.encrypted.",
+  "minimumTest": "Route encrypted and unencrypted FileFacts fixtures; verify isEncrypted, cryptID, impact assessment text, and canonical digest determinism.",
+  "requiresRuntimeAuthorization": false
+}

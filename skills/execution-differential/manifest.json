@@ -1,0 +1,31 @@
+{
+  "id": "execution-differential",
+  "version": "0.1.0",
+  "description": "Compare caller-supplied repeated traces and create deterministic, bounded follow-up experiment proposals from stable differences and observed argv changes.",
+  "signalTriggers": [
+    "behavior.changed"
+  ],
+  "preconditions": [
+    "Traces were collected by a separately authorized experiment.",
+    "Each trace carries an experiment identity and comparable event stream."
+  ],
+  "requiredTools": [
+    "DifferentialExecution",
+    "LLVMProfileTraceCollector (optional collector)"
+  ],
+  "inputSchema": {
+    "baseline": "Repeated baseline ExecutionTrace values",
+    "variant": "Repeated variant ExecutionTrace values"
+  },
+  "outputSchema": {
+    "differential": "DifferentialResult with stable and noisy differences",
+    "experimentPlan": "Up to 16 reproducible follow-up proposals linked to source runs; proposals are never executed by this skill"
+  },
+  "executionStrategy": "Compare supplied observations, then propose isolated argument contrasts, numeric midpoint probes when evidence supports them, or bounded additional repeats for unstable events. This skill does not launch any application.",
+  "costEstimate": "Low for comparison; potentially high for trace collection.",
+  "timeoutSeconds": 60,
+  "errorHandling": "Reject incomparable or insufficient repetitions; classify instability as noise instead of stable behavior.",
+  "validationRule": "A difference is stable only when observed consistently across the supplied repeated runs; proposals must be deterministically reproducible from those traces and always require separate runtime authorization.",
+  "minimumTest": "Compare controlled repeated traces, verify one-factor argv proposals and numeric midpoint output, then prove proposals are exported without executing their targets.",
+  "requiresRuntimeAuthorization": false
+}

@@ -1,0 +1,30 @@
+{
+  "id": "active-automata-learning",
+  "version": "0.1.0",
+  "description": "Learn a bounded Mealy state machine by querying a resettable observable-state oracle.",
+  "signalTriggers": ["ui.state.unexplored", "experiment.state-model.requested"],
+  "preconditions": [
+    "The caller supplies a resettable membership oracle and an explicit input alphabet.",
+    "The observable outputs are deterministic for identical input sequences within the experiment.",
+    "The caller has authorized execution for this run."
+  ],
+  "requiredTools": ["ActiveAutomataLearner", "ResettableMealyMembershipOracle"],
+  "inputSchema": {
+    "alphabet": "Unique non-empty strings; at most 64 input symbols.",
+    "limits": "Positive query/state/counterexample budgets and equivalence depth 1...6.",
+    "oracle": "Callable resettable oracle mapping an input sequence to an equal-length output sequence.",
+    "runtimeAuthorized": "Must be true for each execution."
+  },
+  "outputSchema": {
+    "model": "ActiveMealyModel with replayable state access sequences and transitions.",
+    "observations": "Every unique membership query and its observed output sequence.",
+    "verificationScope": "Explicit bounded equivalence depth; never a global equivalence claim."
+  },
+  "executionStrategy": "Run the bounded observation-table learner against the supplied oracle; capture each actual membership query; return the model only after bounded equivalence checking succeeds.",
+  "costEstimate": "At most the configured membership-query budget; default 20000 queries, 256 states, 32 counterexamples, and depth 6.",
+  "timeoutSeconds": 600,
+  "errorHandling": "Reject missing authorization, malformed alphabets, invalid oracle output lengths, and exhausted query/state/counterexample budgets and oversized observations; retain no successful model on failure. Deadline checks occur between synchronous oracle calls; the oracle adapter must enforce a per-call timeout.",
+  "validationRule": "Replay the model over its learned transitions and compare with oracle observations; equivalence is bounded to the configured depth only.",
+  "minimumTest": "Use an owned resettable two-state Mealy fixture; verify recovered transitions, query capture, bounded equivalence scope, and authorization denial.",
+  "requiresRuntimeAuthorization": true
+}

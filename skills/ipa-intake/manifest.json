@@ -1,0 +1,31 @@
+{
+  "id": "ipa-intake",
+  "version": "0.1.0",
+  "description": "Inspect an IPA archive without launching its executable. Extract bundle identity, architecture, Mach-O facts, dependencies, encryption indicators, symbols, Objective-C metadata, and a bounded resource listing.",
+  "signalTriggers": [
+    "ipa.archive.ready"
+  ],
+  "preconditions": [
+    "Input is a readable .ipa file.",
+    "The archive contains Payload/*.app/Info.plist and its declared executable."
+  ],
+  "requiredTools": [
+    "StaticAnalyzer",
+    "/usr/bin/unzip",
+    "/usr/bin/otool",
+    "/usr/bin/nm"
+  ],
+  "inputSchema": {
+    "archive": "Readable IPA path"
+  },
+  "outputSchema": {
+    "fileFacts": "FileFacts with archive identity and binary facts"
+  },
+  "executionStrategy": "Static archive listing and bounded member extraction; never launches target code.",
+  "costEstimate": "Low; bounded archive reads and metadata subprocesses.",
+  "timeoutSeconds": 120,
+  "errorHandling": "Reject malformed archives; retain parser warnings; never infer runtime behavior from archive metadata.",
+  "validationRule": "Output SHA-256 and executable metadata must refer to the imported archive; all extracted facts retain warnings.",
+  "minimumTest": "Run against the authorized Ropes IPA fixture and compare stable bundle ID, architecture and hash.",
+  "requiresRuntimeAuthorization": false
+}

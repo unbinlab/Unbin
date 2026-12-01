@@ -1,0 +1,22 @@
+{
+  "id": "differential-experiment-planning",
+  "version": "0.1.0",
+  "description": "Deterministically propose follow-up differential execution experiments (numeric midpoint, argument isolation, stability repeats) from validated traces.",
+  "signalTriggers": ["differential.planning.requested", "differential.completed"],
+  "preconditions": [
+    "Baseline and variant execution traces have been verified and carry matching binary SHA-256 and experiment IDs.",
+    "A valid DifferentialResult is provided with matching run IDs."
+  ],
+  "requiredTools": ["ExperimentPlanner", "DifferentialResult"],
+  "inputSchema": {"request": "DifferentialExperimentPlanningRequest containing baseline/variant traces and differential result"},
+  "outputSchema": {
+    "plan": "DifferentialExperimentPlan with deterministic proposals (midpoint, argument isolation, repeat) or no-action reason"
+  },
+  "executionStrategy": "Analyze trace arguments, numeric differences, and stability; synthesize up to 16 deterministic proposals. Never execute the target or claim unexecuted proposals as evidence.",
+  "costEstimate": "Low; purely computational planning over bounded trace arrays.",
+  "timeoutSeconds": 15,
+  "errorHandling": "Reject mismatched binary hashes, inconsistent run IDs, or unbalanced trace counts. Cap proposals at 16.",
+  "validationRule": "Every proposal must be uniquely derived from source traces; repeat counts are bounded (<= 5).",
+  "minimumTest": "Plan proposals for a 2-sample numeric differential; assert midpoint proposal generation and proposal provenance linkage.",
+  "requiresRuntimeAuthorization": false
+}

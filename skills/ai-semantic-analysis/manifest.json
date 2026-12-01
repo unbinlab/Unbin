@@ -1,0 +1,33 @@
+{
+  "id": "ai-semantic-analysis",
+  "version": "0.1.0",
+  "description": "Request a bounded explanation of one real Ghidra function from an explicitly configured OpenAI-compatible model and store the answer as Inferred evidence with binary/function provenance.",
+  "signalTriggers": ["function.needs.semantic.explanation", "research.semantic.review.requested"],
+  "preconditions": [
+    "The function record and pseudocode originate from the project's Ghidra result for the same binary hash.",
+    "A user-configured OpenAI-compatible /chat/completions endpoint and model are available.",
+    "Remote endpoints require explicit per-invocation authorization; local endpoints are restricted to loopback hosts."
+  ],
+  "requiredTools": ["SemanticAnalysisSkill", "URLSession", "macOS Keychain for remote credentials"],
+  "inputSchema": {
+    "projectID": "Project identifier",
+    "binarySHA256": "Hash of the analyzed Mach-O image, not necessarily the IPA container",
+    "function": "GhidraFunction with pseudocode and image-relative offset",
+    "supportingEvidence": "Optional evidence records to cite as context",
+    "provider": "Endpoint URL, model identifier, credential account, and timeout",
+    "remoteDataAuthorized": "Explicit authorization for this invocation to send code/evidence off-device"
+  },
+  "outputSchema": {
+    "evidence": "Inferred Evidence with model, prompt hash, binary, image, architecture, and function offset provenance",
+    "returnedModel": "Provider-reported model identifier when available",
+    "promptSHA256": "Hash of the exact bounded request body",
+    "providerClass": "local or remote-authorized"
+  },
+  "executionStrategy": "Send only one bounded function and up to 12 bounded evidence records to an OpenAI-compatible endpoint. Disable redirects. Read remote credentials from Keychain; never serialize or log tokens. System instructions treat target text as untrusted data.",
+  "costEstimate": "One model request; provider-dependent. Request limits pseudocode to 20,000 UTF-8 bytes and output to 700 tokens.",
+  "timeoutSeconds": 90,
+  "errorHandling": "Reject invalid endpoints, non-HTTPS remote endpoints, missing consent/key, oversized function text, non-2xx responses, oversized response bodies, and malformed model output without storing it as evidence.",
+  "validationRule": "Every successful model result is EvidenceKind.Inferred and includes binary SHA-256, image-relative offset, model/tool provenance, and prompt hash. No response can mark behavior Verified.",
+  "minimumTest": "Use an intercepted OpenAI-compatible HTTP response to validate request construction and Inferred evidence; verify remote requests do not leave the client without explicit consent and that authorized calls use the configured credential provider.",
+  "requiresRuntimeAuthorization": false
+}

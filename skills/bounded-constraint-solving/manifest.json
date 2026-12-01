@@ -1,0 +1,40 @@
+{
+  "id": "bounded-constraint-solving",
+  "version": "0.3.0",
+  "description": "Extract supported C-like predicates from Ghidra pseudocode, solve explicit bounded inputs with Z3 QF_BV when available or finite enumeration otherwise, and retain evidence and solver provenance.",
+  "signalTriggers": [
+    "branch.uncovered",
+    "constraint.solve.requested"
+  ],
+  "preconditions": [
+    "The selected Ghidra function has decompiled pseudocode with a supported if condition.",
+    "Each referenced input has an explicit bounded signed or unsigned integer domain.",
+    "SMT solving requires a locally installed Z3 CLI; bounded UInt64 enumeration is available as a fallback.",
+    "The selected target is run only when separately authorized by the caller."
+  ],
+  "requiredTools": [
+    "GhidraConstraintExtractor",
+    "Z3ConstraintSolver",
+    "BoundedConstraintSolver"
+  ],
+  "inputSchema": {
+    "function": "GhidraFunction containing the selected pseudocode",
+    "branchIndex": "Zero-based if-condition index in that function",
+    "direction": "conditionTrue or conditionFalse",
+    "domains": "Explicit finite signed or unsigned input ranges, limited to variables in the selected condition",
+    "bitWidth": "Optional bitvector width 1...64 for the Z3 path",
+    "maximumAssignments": "Positive assignment cap for bounded fallback"
+  },
+  "outputSchema": {
+    "extracted": "Predicate AST linked to function name, image-relative offset, source condition and branch direction",
+    "solution": "ConstraintSolution or explicit unsatisfiable result; includes solver name/version, query SHA-256, bit width, signedness, and domain cardinality",
+    "verificationScope": "Explicit bounded domains and predicate only; reference execution remains separate"
+  },
+  "executionStrategy": "Parse a deliberately small C-like condition grammar from same-hash Ghidra pseudocode and fail closed on unsupported syntax. Prefer the local Z3 CLI using SMT-LIB QF_BV with explicit signed/unsigned bit width and domain assertions; fall back only to bounded deterministic UInt64 enumeration when Z3 is unavailable. This does not symbolically execute the program or prove whole-program path feasibility.",
+  "costEstimate": "Z3 is bounded by a configurable process timeout and 1 MiB query limit; fallback is capped by maximum assignments.",
+  "timeoutSeconds": 120,
+  "errorHandling": "Reject unknown variables, invalid bit widths/domains, zero modulo, oversized queries, timeout, cancellation, and malformed models. Bounded fallback reports exhaustion separately from no solution. Z3 unsat is only for the supplied predicate/domain.",
+  "validationRule": "Locally re-evaluate each returned model against the predicate and explicit domains. Solver provenance is retained. Confirming native program behavior requires executing the reference target separately; predicate solving alone is not runtime verification.",
+  "minimumTest": "Ghidra-decompile the owned ARM64 fixture and check 32-bit 0xFFFFFFFF as signed -1 (<0 satisfiable) and unsigned 4294967295 (<0 unsatisfiable); run owned native behavior checks; persist signed and unsigned requests through coordinator/SQLite, reload, export SAT and UNSAT ZIP artifacts, recompute both and reject a tampered query digest. Standalone cases cover zero and signed/unsigned boundaries at widths 8/16/32/64.",
+  "requiresRuntimeAuthorization": false
+}

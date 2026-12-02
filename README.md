@@ -2,56 +2,51 @@
 
 **A local reverse-engineering workbench for Apple Silicon Macs.**
 
-Unbin brings binary inspection, static decompilation, evidence tracking, and bounded source reconstruction into one native macOS application. It connects local tools such as Ghidra with a workflow for reviewing analysis results and exporting research artifacts.
+Unbin brings binary inspection, static decompilation, evidence tracking, and bounded source reconstruction into one native macOS application. It connects local analysis tools with a workflow for reviewing results and exporting research artifacts.
 
 > [!WARNING]
-> **Alpha software.** Static analysis does not execute imported binaries. Reconstructed C and Swift projects are research candidates, not recovered originals, and do not guarantee behavioral equivalence. Dynamic analysis is limited to explicitly authorized, bounded workflows on local macOS ARM64 targets. See [Release Scope and Boundaries](docs/ReleaseScopeAndBoundaries.md).
+> **Alpha software.** Static analysis does not execute imported binaries. Reconstructed C and Swift projects are research candidates and do not guarantee behavioral equivalence with the original program. Dynamic analysis is limited to explicitly authorized, bounded workflows on local macOS ARM64 targets. See [Release Scope and Boundaries](docs/ReleaseScopeAndBoundaries.md).
 
-## At a glance
+## What you can do
 
-- **Inspect** supported binaries through the GUI, CLI, and MCP interfaces.
-- **Decompile** supported targets with Ghidra and browse functions, pseudocode, and call graphs.
-- **Reconstruct** bounded C projects and Swift project skeletons for further research.
+- **Inspect binaries** in the native workbench or through CLI and MCP interfaces.
+- **Browse decompilation results** from Ghidra, including functions, pseudocode, and call graphs.
+- **Generate source candidates** as standalone C projects or Swift project skeletons for further research.
 - **Track evidence** with separate labels for observations, derived results, bounded verification, and AI inference.
-- **Export** offline reports and evidence bundles with provenance and SHA-256 manifests.
+- **Export findings** as offline reports and evidence bundles with provenance and SHA-256 manifests.
 
-## Supported analysis
+## Format coverage
 
-Format support depends on the interface and analysis stage. Metadata inspection does not imply decompilation, source reconstruction, or behavioral verification.
+Capabilities vary by format and interface. Metadata inspection does not imply decompilation, source reconstruction, or behavioral verification.
 
-| Interface | Formats |
-| --- | --- |
-| **GUI, CLI, MCP** | macOS ARM64 Mach-O and `.app` bundles; iOS `.ipa`; PE/COFF; ELF |
-| **CLI and MCP** | Android APK/DEX; Electron ASAR; Java JAR/class; .NET/CIL; WebAssembly; Python bytecode and PyInstaller; Unity IL2CPP metadata; firmware containers; Flutter/Dart AOT snapshots |
+| Formats | Interfaces | Scope |
+| --- | --- | --- |
+| macOS ARM64 Mach-O and `.app` bundles; iOS `.ipa`; PE/COFF; ELF | GUI, CLI, MCP | Read-only static analysis; bounded local runtime workflows are available for eligible macOS ARM64 targets |
+| Android APK/DEX; Electron ASAR; Java JAR/class; .NET/CIL; WebAssembly; Python bytecode/PyInstaller; Unity IL2CPP metadata; firmware containers; Flutter/Dart AOT snapshots | CLI, MCP | Static inspection and format-specific candidate workflows; see the support matrix for limits |
 
-For the exact capability and limitation of each format, see the [support matrix](docs/ReleaseScopeAndBoundaries.md).
+See [Release Scope and Boundaries](docs/ReleaseScopeAndBoundaries.md) for the detailed support matrix.
 
-## Core workflows
+## Analysis and reconstruction
 
-### Static analysis
-
-- Ghidra 12.2 headless decompilation
-- Function and call-graph browsing
-- Batched Swift symbol demangling
-- Cached analysis results
+- Ghidra 12.2 headless decompilation, function browsing, and call-graph analysis
+- Batched Swift symbol demangling and cached Ghidra results
 - Ghidra annotation import and export
+- Multi-module C99 source candidates with build files and bounded compiler-assisted repair
+- Swift candidate project skeletons
+- Offline evidence export with provenance chains
 
-### Source candidates
+Generated projects are starting points for investigation. Compilation success or matching a finite set of examples does not establish equivalence with the original program.
 
-Unbin can generate standalone, multi-module C99 projects and Swift project skeletons. C output may include build files, initialized globals, and bounded compiler-assisted repair.
+## Evidence and AI
 
-Generated projects are starting points for investigation. Successful compilation or matching a finite set of examples does not establish equivalence with the original program.
+Unbin keeps analysis results distinct by provenance:
 
-### Evidence and AI
-
-Analysis results retain their provenance and are classified as:
-
-- `Observed` — captured directly
+- `Observed` — captured directly from an analysis or runtime workflow
 - `Derived` — computed from recorded evidence
 - `Verified` — checked within a stated scope
 - `Inferred` — generated by an AI model
 
-AI interpretations remain `Inferred`; they are not promoted to verified facts. Remote model requests and privileged agent actions require explicit consent.
+AI interpretations remain `Inferred`; they are not presented as verified facts. Remote model requests and privileged agent actions require explicit user consent. Provider credentials are stored in macOS Keychain.
 
 ## Requirements
 
@@ -60,32 +55,32 @@ AI interpretations remain `Inferred`; they are not promoted to verified facts. R
 - Swift 6 and Xcode Command Line Tools
 - System SQLite
 
-Optional local tools:
+Optional local tools enable additional workflows:
 
-- **Ghidra 12.2 + OpenJDK 25** — decompilation, call graphs, and P-code emulation
+- **Ghidra 12.2 and OpenJDK 25** — decompilation, call graphs, and P-code emulation
 - **Z3** — bounded bit-vector constraint solving
-- **Frida** — authorized local macOS ARM64 tracing
+- **Frida** — explicitly authorized local macOS ARM64 tracing
 
 Optional tools are not bundled or silently installed. They remain subject to their own licenses.
 
-## Build
+## Build from source
 
 ```sh
 swift test
-python3 scripts/verify_clean_install.py
 ./scripts/build-app.sh
 ./scripts/package-adhoc-zip.sh
+python3 scripts/verify_clean_install.py
 open "dist/unbin.app"
 ```
 
-The app is locally Ad Hoc signed and is not notarized by Apple. macOS may require first-time users to approve it in **System Settings → Privacy & Security → Open Anyway**. See the [Install Guide](docs/Install.md).
+The app is locally Ad Hoc signed and is not notarized by Apple. macOS may require first-time users to approve it in **System Settings → Privacy & Security → Open Anyway**. See the [Install Guide](docs/Install.md) for installation, dependencies, and upgrade or rollback instructions.
 
 ## Safety and privacy
 
 - Imported binaries are copied into `~/Library/Application Support/unbin/Projects/` and analyzed statically by default.
 - Malformed inputs and unsafe archive paths fail closed.
 - Imported binaries are never executed automatically.
-- Dynamic workflows are not OS-sandboxed. They require explicit, per-run authorization and are limited to supported local macOS ARM64 targets.
+- Dynamic workflows are not OS-sandboxed. Each run requires explicit authorization and is limited to supported local macOS ARM64 targets.
 - Evidence exports include reports, provenance, and SHA-256 manifests; they exclude the original imported executable.
 
 ## Documentation
